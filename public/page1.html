@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Страница Роли 1</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="profile-card">
+            <div class="profile-header">
+                <h1>Страница для Роли 1</h1>
+                <a href="index.html" class="btn btn-secondary" style="margin-left: auto; text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                     На главную
+                </a>
+            </div>
+            
+            <div class="profile-content">
+                <div id="accessDenied" style="display: none; text-align: center; color: red;">
+                    <h2>Доступ запрещен</h2>
+                    <p>Эта страница доступна только пользователям с Ролью 1.</p>
+                </div>
+
+                <div id="pageContent" style="display: none;">
+                    <div class="info-section">
+                        <div class="info-item">
+                            <h3>Секретная информация для Роли 1</h3>
+                            <p>Это контент, который видит только пользователь с первой ролью.</p>
+                            <ul>
+                                <li>Отчеты</li>
+                                <li>Статистика</li>
+                                <li>Управление</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await ensureUserLoaded();
+            if (currentUser && currentUser.role === 'ROLE_1') {
+                document.getElementById('pageContent').style.display = 'block';
+            } else {
+                document.getElementById('accessDenied').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

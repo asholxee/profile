@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Система управления профилем пользователя с возможностью редактирования данных и загрузки фото">
+    <title>Профиль пользователя</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="profile-card">
+            <div class="profile-header">
+                <h1>Мой профиль</h1>
+            </div>
+
+            <div class="profile-content" id="profileContent">
+                <div class="avatar-section">
+                    <div class="avatar-wrapper">
+                        <img id="profilePhoto" src="/uploads/default-avatar.png" alt="Фото профиля" class="avatar">
+                        <div class="avatar-overlay">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path
+                                    d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z">
+                                </path>
+                                <circle cx="12" cy="13" r="4"></circle>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <div class="user-switch-container" style="margin-bottom: 20px;">
+                        <label for="userSwitcher" class="info-label">Текущий пользователь (Сменить):</label>
+                        <select id="userSwitcher" class="form-input" style="padding: 8px; width: 100%;">
+                            <option>Загрузка...</option>
+                        </select>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px;">
+                        <a href="page1.html" class="btn btn-secondary"
+                            style="text-align: center; text-decoration: none; font-size: 14px;">Стр. Роль 1</a>
+                        <a href="page2.html" class="btn btn-secondary"
+                            style="text-align: center; text-decoration: none; font-size: 14px;">Стр. Роль 2</a>
+                        <a href="page3.html" class="btn btn-secondary"
+                            style="text-align: center; text-decoration: none; font-size: 14px;">Стр. Роль 3/4</a>
+                    </div>
+
+                    <div class="info-item">
+                        <label class="info-label">Роль</label>
+                        <p id="profileRoleValue" class="info-value">Загрузка...</p>
+                    </div>
+
+                    <div class="info-item">
+                        <label class="info-label">Имя</label>
+                        <p id="profileName" class="info-value">Загрузка...</p>
+                    </div>
+
+                    <div class="info-item">
+                        <label class="info-label">Email</label>
+                        <p id="profileEmail" class="info-value">Загрузка...</p>
+                    </div>
+
+                    <div class="info-item">
+                        <label class="info-label">Дата регистрации</label>
+                        <p id="profileCreated" class="info-value">Загрузка...</p>
+                    </div>
+                </div>
+
+                <button id="editBtn" class="btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                    Редактировать профиль
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Редактирование профиля</h2>
+                <button id="closeModal" class="close-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="editForm" class="edit-form">
+                <div class="form-group photo-upload-section">
+                    <label class="form-label">Фото профиля</label>
+                    <div class="photo-upload">
+                        <div class="photo-preview-wrapper">
+                            <img id="photoPreview" src="/uploads/default-avatar.png" alt="Превью фото"
+                                class="photo-preview">
+                        </div>
+                        <input type="file" id="photoInput" accept="image/*" class="file-input">
+                        <label for="photoInput" class="btn btn-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            Выбрать фото
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nameInput" class="form-label">Имя</label>
+                    <input type="text" id="nameInput" class="form-input" placeholder="Введите ваше имя" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="emailInput" class="form-label">Email</label>
+                    <input type="email" id="emailInput" class="form-input" placeholder="example@mail.com" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">Отмена</button>
+                    <button type="submit" class="btn btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Сохранить
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
